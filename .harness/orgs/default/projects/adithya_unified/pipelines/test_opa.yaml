@@ -1,0 +1,31 @@
+pipeline:
+  stages:
+    - name: stage_d1b0
+      id: stage_d1b0
+      steps:
+        - name: dsf
+          enforce:
+            policySets:
+              - policy_set_c9f2
+          id: dsf
+          build:
+            uses: buildAndPushToECR
+            with:
+              connector: account.aws_cd_play
+              account: asdasdasda
+              region: asdasdasd
+              image_name: sdf
+              tags:
+                - avd
+        - name: asdasd
+          enforce:
+            policySets:
+              - policy_set_c9f2
+          id: asdasd
+          deploy:
+            uses: k8sApplyStep
+          timeout: 10s
+          on-failure:
+            - errors:
+                - approval-rejection
+              action: fail
