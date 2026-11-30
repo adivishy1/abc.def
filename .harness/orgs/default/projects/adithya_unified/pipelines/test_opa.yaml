@@ -29,3 +29,8 @@ pipeline:
             - errors:
                 - approval-rejection
               action: fail
+      inputs:
+        test:
+          type: string
+          allowed:
+            - abc
